@@ -1,7 +1,7 @@
 # CareBridge implementation handover
 
-This repository contains the first functional application slice requested for the new Cloud-Based Patient Management task. It is independent of the previous project. The delivered scope is a React/Vite clinic interface, Flask REST API, synthetic patient/appointment/referral records, and a reproducible scikit-learn no-show prediction pipeline.
+CareBridge Clinic Patient Management is a functional academic demonstration consisting of a React/Vite frontend, Flask REST API, SQLite development persistence, synthetic clinic workflows, and a reproducible scikit-learn appointment non-attendance model.
 
-The application phase now includes SQLite-backed persistence, patient/appointment/referral CRUD operations, input validation, soft deactivation, audit events, a reproducible 5,000-record ML dataset, model comparison, cross-validation, confusion matrices, threshold analysis and frontend actions for registering patients and creating appointments/referrals. The Dockerfile and Compose file are included but Docker was not available on the development host for execution.
+The project is deployed as a Docker container on a single AWS EC2 `t3.micro` in `eu-west-2`. GitHub Actions validates every push to `main` and deploys successful builds over SSH to `/opt/carebridge`. The live application and API health endpoint are documented in `docs/AWS_DEPLOYMENT.md`.
 
-The implementation intentionally does not claim AWS deployment, NHS integration, Cognito authentication, DynamoDB persistence or regulatory compliance. Those are the next DevOps/cloud phase. See `README.md`, `docs/ARCHITECTURE.md`, `docs/MODEL_CARD.md` and `docs/TESTING.md`.
+The report-ready context is in `handover/REPORT_CONTEXT.md`. It records the implemented features, ML approach, deployment topology, CI/CD behavior, validation evidence, limitations, and security boundaries. No private key, password, AWS access key, or GitHub secret is included in this repository.
