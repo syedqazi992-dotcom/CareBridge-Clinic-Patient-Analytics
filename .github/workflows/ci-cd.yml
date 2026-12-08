@@ -1,0 +1,84 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: carebridge-production
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate application
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r backend/requirements.txt pytest
+      - name: Run backend tests
+        working-directory: backend
+        run: pytest -q test_app.py
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+  deploy:
+    name: Deploy to EC2
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Install deployment key
+        env:
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/carebridge-london.pem
+          chmod 600 ~/.ssh/carebridge-london.pem
+          ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts
+      - name: Deploy and verify
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+        run: |
+          ssh -i ~/.ssh/carebridge-london.pem \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$EC2_USER@$EC2_HOST" 'bash -s' <<'REMOTE'
+          set -euo pipefail
+          cd /opt/carebridge
+          git fetch --prune origin main
+          git reset --hard origin/main
+          docker build --pull -t carebridge:latest .
+          docker rm -f carebridge 2>/dev/null || true
+          docker run -d --name carebridge --restart unless-stopped -p 80:8080 carebridge:latest
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error http://127.0.0.1/api/health; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'Deployment health check failed' >&2
+          docker logs --tail 100 carebridge || true
+          exit 1
+          REMOTE

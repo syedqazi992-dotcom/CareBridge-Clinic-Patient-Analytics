@@ -27,4 +27,4 @@ Open the Vite URL shown in the terminal. The frontend expects the API at `http:/
 
 Implemented: dashboard, persisted patient/appointment/referral workflows, search, validation, soft deactivation, status changes, audit events, REST API, reproducible 5,000-record training pipeline, Dummy/Logistic Regression/Random Forest comparison, cross-validation, confusion matrices, threshold analysis, persisted model, inference endpoint, responsible-AI messaging, Docker configuration and backend tests.
 
-Deferred to the next DevOps phase: Cognito, DynamoDB replacement for the SQLite adapter, CloudFormation, ECS/Fargate, ECR, GitHub OIDC CI/CD, production authentication and deployment. Docker configuration is present but cannot be locally executed until Docker Desktop is installed.
+The current deployment is a Dockerized single-instance EC2 deployment in AWS eu-west-2. GitHub Actions runs backend tests and the frontend build, then deploys every push to `main` to the configured EC2 host. See [docs/AWS_DEPLOYMENT.md](docs/AWS_DEPLOYMENT.md) for the deployment architecture and required repository secrets. Docker configuration is included for local and CI use.
