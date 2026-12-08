@@ -67,6 +67,7 @@ jobs:
             "$EC2_USER@$EC2_HOST" 'bash -s' <<'REMOTE'
           set -euo pipefail
           git config --global --add safe.directory /opt/carebridge
+          sudo chown -R "$(id -un):$(id -gn)" /opt/carebridge
           cd /opt/carebridge
           git fetch --prune origin main
           git reset --hard origin/main
