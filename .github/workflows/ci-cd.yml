@@ -71,9 +71,9 @@ jobs:
           cd /opt/carebridge
           git fetch --prune origin main
           git reset --hard origin/main
-          docker build --pull -t carebridge:latest .
-          docker rm -f carebridge 2>/dev/null || true
-          docker run -d --name carebridge --restart unless-stopped -p 80:8080 carebridge:latest
+          sudo docker build --pull -t carebridge:latest .
+          sudo docker rm -f carebridge 2>/dev/null || true
+          sudo docker run -d --name carebridge --restart unless-stopped -p 80:8080 carebridge:latest
           for attempt in $(seq 1 30); do
             if curl --fail --silent --show-error http://127.0.0.1/api/health; then
               exit 0
@@ -81,6 +81,6 @@ jobs:
             sleep 5
           done
           echo 'Deployment health check failed' >&2
-          docker logs --tail 100 carebridge || true
+          sudo docker logs --tail 100 carebridge || true
           exit 1
           REMOTE
