@@ -1,5 +1,5 @@
 {
-  "model": "random_forest",
+  "model": "logistic_regression",
   "features": [
     "lead_time_days",
     "previous_no_shows",

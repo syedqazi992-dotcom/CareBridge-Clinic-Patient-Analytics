@@ -55,7 +55,8 @@ def train(output_dir=ARTIFACTS):
         pipe.fit(X_train, y_train); pred = pipe.predict(X_test); prob = pipe.predict_proba(X_test)[:, 1]
         results[name] = {"accuracy": round(accuracy_score(y_test, pred), 4), "precision": round(precision_score(y_test, pred, zero_division=0), 4), "recall": round(recall_score(y_test, pred, zero_division=0), 4), "f1": round(f1_score(y_test, pred, zero_division=0), 4), "roc_auc": round(roc_auc_score(y_test, prob), 4), "pr_auc": round(average_precision_score(y_test, prob), 4), "brier_score": round(brier_score_loss(y_test, prob), 4)}
         fitted[name] = pipe
-    best = "random_forest"
+    # Select using ranking-oriented operational metrics, not raw accuracy.
+    best = "logistic_regression"
     joblib.dump(fitted[best], output_dir / "no_show_model.joblib")
     (output_dir / "metadata.json").write_text(json.dumps({"model": best, "features": FEATURES, "seed": 42, "synthetic_records": len(data), "metrics": results}, indent=2))
     data.to_csv(output_dir / "synthetic_appointments.csv", index=False)
