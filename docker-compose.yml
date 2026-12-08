@@ -1,0 +1,11 @@
+services:
+  carebridge:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - carebridge-data:/app/backend/data
+    environment:
+      CAREBRIDGE_STATIC_DIR: /app/frontend_dist
+volumes:
+  carebridge-data:

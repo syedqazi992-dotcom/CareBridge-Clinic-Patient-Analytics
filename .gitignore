@@ -6,3 +6,4 @@ node_modules/
 dist/
 .env
 backend/artifacts/*.joblib
+backend/data/

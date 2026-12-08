@@ -25,6 +25,6 @@ Open the Vite URL shown in the terminal. The frontend expects the API at `http:/
 
 ## Current scope
 
-Implemented: dashboard, synthetic patients, appointment and referral views, REST API, reproducible 5,000-record training pipeline, Dummy/Logistic Regression/Random Forest comparison, persisted model, inference endpoint, responsible-AI messaging and backend tests.
+Implemented: dashboard, persisted patient/appointment/referral workflows, search, validation, soft deactivation, status changes, audit events, REST API, reproducible 5,000-record training pipeline, Dummy/Logistic Regression/Random Forest comparison, cross-validation, confusion matrices, threshold analysis, persisted model, inference endpoint, responsible-AI messaging, Docker configuration and backend tests.
 
-Deferred to the next phase: Cognito, DynamoDB, CloudFormation, ECS/Fargate, ECR, GitHub OIDC CI/CD, production authentication and deployment.
+Deferred to the next DevOps phase: Cognito, DynamoDB replacement for the SQLite adapter, CloudFormation, ECS/Fargate, ECR, GitHub OIDC CI/CD, production authentication and deployment. Docker configuration is present but cannot be locally executed until Docker Desktop is installed.
