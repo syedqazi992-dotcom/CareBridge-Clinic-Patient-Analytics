@@ -1,6 +1,6 @@
 # Handover archive contents
 
-This archive is intended to be supplied to ChatGPT to prepare the technical report.
+This archive is intended to support preparation of the technical report.
 
 - `README.md`: project overview and local run instructions.
 - `backend/`: Flask API, SQLite adapter, tests, training script, ML artefact, metadata, and synthetic training data.
