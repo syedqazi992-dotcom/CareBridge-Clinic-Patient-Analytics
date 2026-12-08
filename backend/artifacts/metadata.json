@@ -1,0 +1,46 @@
+{
+  "model": "random_forest",
+  "features": [
+    "lead_time_days",
+    "previous_no_shows",
+    "previous_cancellations",
+    "attendance_rate",
+    "reminder_sent",
+    "day_of_week",
+    "appointment_time",
+    "appointment_type",
+    "booking_channel",
+    "days_since_last_attended"
+  ],
+  "seed": 42,
+  "synthetic_records": 5000,
+  "metrics": {
+    "dummy_baseline": {
+      "accuracy": 0.94,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.06,
+      "brier_score": 0.0564
+    },
+    "logistic_regression": {
+      "accuracy": 0.639,
+      "precision": 0.0854,
+      "recall": 0.5167,
+      "f1": 0.1466,
+      "roc_auc": 0.6049,
+      "pr_auc": 0.1452,
+      "brier_score": 0.2319
+    },
+    "random_forest": {
+      "accuracy": 0.924,
+      "precision": 0.0556,
+      "recall": 0.0167,
+      "f1": 0.0256,
+      "roc_auc": 0.5242,
+      "pr_auc": 0.0714,
+      "brier_score": 0.1316
+    }
+  }
+}
