@@ -38,6 +38,44 @@ def init_db():
     c.commit(); c.close()
 init_db()
 
+def seed_demo_data():
+    """Add deterministic fictional activity without overwriting user-created records."""
+    c=db(); now=datetime.utcnow().isoformat(); today=date.today()
+    demo_patients=[
+        ("CBP-000004","Grace Wilson","1991-02-14","07700 900104","grace@example.test","Self referral","New"),
+        ("CBP-000005","Hassan Patel","1968-06-22","07700 900105","hassan@example.test","NHS referral","Accepted"),
+        ("CBP-000006","Isla Thompson","2001-09-09","07700 900106","isla@example.test","Community partner","Under review"),
+        ("CBP-000007","Jack Evans","1982-01-30","07700 900107","jack@example.test","Self referral","Accepted"),
+        ("CBP-000008","Maya Robinson","1977-12-18","07700 900108","maya@example.test","NHS referral","Accepted"),
+        ("CBP-000009","Noah Wright","1999-04-05","07700 900109","noah@example.test","Community partner","New"),
+        ("CBP-000010","Olivia Green","1959-10-26","07700 900110","olivia@example.test","NHS referral","Accepted"),
+        ("CBP-000011","Sofia Hughes","1989-07-11","07700 900111","sofia@example.test","Self referral","Accepted"),
+        ("CBP-000012","Thomas Clark","1971-03-03","07700 900112","thomas@example.test","NHS referral","Under review"),
+    ]
+    c.executemany("INSERT OR IGNORE INTO patients VALUES (?,?,?,?,?,?,?,?,?)",[(p[0],p[1],p[2],p[3],p[4],p[5],p[6],1,now) for p in demo_patients])
+    demo_appointments=[
+        ("APT-1004","CBP-000004",1,"10:00","Initial consultation","Scheduled",0,21,1,0,.72,"Telephone"),
+        ("APT-1005","CBP-000005",3,"14:30","Routine review","Confirmed",1,14,0,0,.94,"Referral"),
+        ("APT-1006","CBP-000006",5,"09:00","Follow-up","Scheduled",0,10,1,1,.68,"Online"),
+        ("APT-1007","CBP-000007",7,"16:30","Routine review","Scheduled",1,30,0,0,.88,"Telephone"),
+        ("APT-1008","CBP-000008",-2,"13:00","Follow-up","Attended",1,9,0,0,.97,"Referral"),
+        ("APT-1009","CBP-000009",9,"11:30","Initial consultation","Scheduled",0,18,2,1,.51,"Online"),
+        ("APT-1010","CBP-000010",12,"15:00","Routine review","Confirmed",1,20,0,0,.91,"Referral"),
+        ("APT-1011","CBP-000011",-5,"10:30","Follow-up","Did Not Attend",1,6,2,0,.42,"Telephone"),
+        ("APT-1012","CBP-000012",15,"09:30","Initial consultation","Scheduled",0,25,0,1,.79,"Referral"),
+    ]
+    c.executemany("INSERT OR IGNORE INTO appointments VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",[(a[0],a[1],(today+timedelta(days=a[2])).isoformat(),a[3],a[4],a[5],a[6],a[7],a[8],a[9],a[10],a[11],"Synthetic demonstration record",now) for a in demo_appointments])
+    demo_referrals=[
+        ("REF-2003","CBP-000005","NHS referral pathway","Accepted","Long-term conditions","Appointment booked"),
+        ("REF-2004","CBP-000006","Community partner","Under review","Wellbeing support","Initial review required"),
+        ("REF-2005","CBP-000008","NHS referral pathway","Accepted","Routine reviews","Follow-up scheduled"),
+        ("REF-2006","CBP-000010","NHS referral pathway","Accepted","Community wellbeing","Reminder due"),
+        ("REF-2007","CBP-000012","NHS referral pathway","New","Routine reviews","Triage required"),
+    ]
+    c.executemany("INSERT OR IGNORE INTO referrals VALUES (?,?,?,?,?,?,?,?)",[(r[0],r[1],r[2],(today-timedelta(days=6+i)).isoformat(),r[3],r[4],r[5],now) for i,r in enumerate(demo_referrals)])
+    c.commit(); c.close()
+seed_demo_data()
+
 def rows(sql, args=()):
     c=db(); data=[dict(x) for x in c.execute(sql,args).fetchall()]; c.close(); return data
 def one(sql,args=()):
